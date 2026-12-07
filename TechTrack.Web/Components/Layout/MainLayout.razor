@@ -1,4 +1,10 @@
 ﻿@inherits LayoutComponentBase
+@using TechTrack.Web.Services
+@inject CartService cartService
+@inject IJSRuntime JS
+@using Microsoft.JSInterop
+@using System.Text.Json
+@using TechTrack.Web.Models
 
 <div class="page">
     <div class="sidebar">
@@ -21,3 +27,51 @@
     <a href="." class="reload">Reload</a>
     <span class="dismiss">🗙</span>
 </div>
+@code{
+    private async Task SaveCartAsync()
+    {
+        string cartJson = JsonSerializer.Serialize(cartService.CartItems);
+        await JS.InvokeVoidAsync("localStorage.setItem", "techTrackCart", cartJson);
+    }
+
+    private async Task LoadCartAsync()
+    {
+        string? cartJson = await JS.InvokeAsync<String?>("localStorage.getItem", "techTrackCart");
+
+        if (!string.IsNullOrEmpty(cartJson))
+        {
+            var savedItems = JsonSerializer.Deserialize<List<CartItem>>(cartJson);
+            if (savedItems != null)
+            {
+
+                cartService.RestoreCart(savedItems);
+            }
+        }
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            await LoadCartAsync();
+            cartService.OnChange += HandleCartChanged;
+        }
+    }
+
+    private async void HandleCartChanged()
+    {
+        try
+        {
+            await InvokeAsync(SaveCartAsync);
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Cart save failed: {ex.Message}");
+        }
+    }
+
+    public void Dispose()
+    {
+        cartService.OnChange -= HandleCartChanged;
+    }
+}

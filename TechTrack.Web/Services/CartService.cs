@@ -70,6 +70,13 @@ namespace TechTrack.Web.Services
             
         }
 
+        public void RestoreCart(List<CartItem> savedItems)
+        {
+            CartItems.Clear();
+            CartItems.AddRange(savedItems);
+            NotifyStateChanged();
+        }
+
         private void NotifyStateChanged()
         {
             OnChange?.Invoke();

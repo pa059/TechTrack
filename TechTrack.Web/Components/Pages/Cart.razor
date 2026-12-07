@@ -2,6 +2,10 @@
 @using TechTrack.Web.Models
 @using TechTrack.Web.Services
 @inject CartService cartService
+@inject IJSRuntime JS
+@using Microsoft.JSInterop
+@using System.Text.Json
+@implements IDisposable
 
 <h3>Cart</h3>
 @foreach (var item in cartService.CartItems)
@@ -24,8 +28,27 @@
     </p>
 
 }
-<h3>Total Cost:euro @cartService.GetPrice().ToString("F2")</h3>
-@code {
-   
 
+<h3>Total Cost:euro @cartService.GetPrice().ToString("F2")</h3>
+<a href="/checkout" class="btn btn-primary">
+    Proceed To Checkout
+</a>
+
+@code {
+
+
+    protected override void OnInitialized()
+    {
+        cartService.OnChange += HandleCartChanged;
+    }
+
+    private void HandleCartChanged()
+    {
+        _ = InvokeAsync(StateHasChanged);
+    }
+
+    public void Dispose()
+    {
+        cartService.OnChange -= HandleCartChanged;
+    }
 }

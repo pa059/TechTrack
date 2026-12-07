@@ -1,9 +1,10 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using TechTrack.Api.Data;
-using TechTrack.Api.Models;
-using TechTrack.Api.DTOs;
 using Microsoft.IdentityModel.Tokens;
+using System.ComponentModel.DataAnnotations;
+using TechTrack.Api.Data;
+using TechTrack.Api.DTOs;
+using TechTrack.Api.Models;
 
 namespace TechTrack.Api.Controllers
 {
@@ -113,28 +114,57 @@ namespace TechTrack.Api.Controllers
         [HttpPost]
         public async Task<ActionResult<Order>> CreateOrder(CreateOrderDto dto)
         {
-            if (dto.CustomerId == null)
+            if (dto.CustomerId.HasValue)
             {
-                return BadRequest("For now, please provide a registered customer.");
+                var customer = await _context.customers.FindAsync(dto.CustomerId.Value);
+                if (customer == null)
+                {
+                    return BadRequest("The customer is not present, please give valid customer id");
+                }
+
+               
             }
 
-            var customer = await _context.customers.FindAsync(dto.CustomerId);
-
-            if (customer == null)
+            if (string.IsNullOrWhiteSpace(dto.CustomerName))
             {
-                return BadRequest("Customer does not exist.");
+                return BadRequest("Customer name is required");
+            }
+
+            if (string.IsNullOrWhiteSpace(dto.CustomerEmail))
+            {
+                return BadRequest("Customer Email is required");
+            }
+
+            if (!new EmailAddressAttribute().IsValid(dto.CustomerEmail))
+            {
+                return BadRequest("Please provide valid Email address");
+            }
+
+            if (string.IsNullOrWhiteSpace(dto.ShippingAddress))
+            {
+                return BadRequest("Shipping Address is required");
+            }
+
+            if(dto.Items==null|| dto.Items.Count == 0)
+            {
+                return BadRequest("The Order must contain atleast one product");
+            }
+
+            
+            if (dto.Items.GroupBy(i => i.ProductId).Any(g => g.Count() > 1))
+            {
+                return BadRequest("Duplicate products are not allowed in an order.");
             }
 
             var order = new Order
             {
-                CustomerId = customer.Id,
-                CustomerName = customer.Name,
-                CustomerEmail = customer.Email,
-                Customer = customer,
+                CustomerId = dto.CustomerId,
+                CustomerName = dto.CustomerName,
+                CustomerEmail = dto.CustomerEmail,
                 ShippingAddress = dto.ShippingAddress,
                 OrderDate = DateTime.UtcNow,
                 Status = "new",
-                TotalAmount=0
+                TotalAmount = 0
 
             };
 
@@ -171,7 +201,9 @@ namespace TechTrack.Api.Controllers
             _context.Orders.Add(order);
             await _context.SaveChangesAsync();
             // Create Order next
-            return Ok(new 
+            return CreatedAtAction(nameof(GetOrder),
+                 new {id=order.Id}, 
+                 new 
             {
                 order.Id,
                 order.CustomerId,
@@ -183,6 +215,7 @@ namespace TechTrack.Api.Controllers
                 order.TotalAmount
             });
         }
+
 
         [HttpPatch("{id:int}/status")]
         public async Task<IActionResult> UpdateOrderStatus(int id, OrderStatusDto dto)

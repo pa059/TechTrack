@@ -1,0 +1,121 @@
+﻿.hero {
+    background-color: #101820;
+    background-image: 
+        linear-gradient( rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6) ), 
+        url('/images/shop-image.png');
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: cornflowerblue;
+    padding: 40px;
+    min-height: 900px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    font-weight:bold;
+}
+
+.hero h2 {
+        font-size: 32px;
+}
+
+.hero h2 {
+        color: white;
+        font-size: 18px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.shop-button {
+    display: inline-block;
+    background-color: cornflowerblue;
+    color: white;
+    padding: 12px 30px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+    .shop-button:hover {
+        background-color: deepskyblue;
+        color: white;
+    }
+
+.service-button {
+    display: inline-block;
+    background-color: cornflowerblue;
+    color: white;
+    padding: 12px 30px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.service-button:hover {
+    background-color: deepskyblue;
+    color: white;
+}
+
+.training-button {
+    display: inline-block;
+    background-color: cornflowerblue;
+    color: white;
+    padding: 12px 30px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+    .training-button:hover {
+        background-color: deepskyblue;
+        color: white;
+    }
+
+@media (max-width: 600px) {
+
+    .hero {
+        min-height: 85svh;
+        width: 100%;
+        background-size: cover;
+        background-position: 70% center;
+        background-repeat: no-repeat;
+        padding: 20px;
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+    }
+
+    .hero-content {
+        width: 100%;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .hero h2 {
+        font-size: 24px;
+    }
+
+    .hero p {
+        font-size: 16px;
+        color: white;
+    }
+
+    .hero-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .shop-button {
+        width: 100%;
+        text-align: center;
+        padding: 14px;
+    }
+}

@@ -1,0 +1,89 @@
+﻿@page "/checkout"
+@using TechTrack.Web.Services
+@using TechTrack.Web.Models
+@inject CartService cartService
+@using System.Net.Http.Json
+@using Microsoft.AspNetCore.Components
+@inject IHttpClientFactory HttpClientFactory
+@inject NavigationManager Navigation
+
+<h3>Checkout</h3>
+<div class="mb-3">
+    <label>Name</label>
+    <input class="form-control" @bind="customerName" @bind:event="oninput" />
+</div>
+
+<div class="mb-3">
+    <label>Email</label>
+    <input class="form-control" @bind="customerEmail" />
+</div>
+
+<div class="mb-3">
+    <label>Address</label>
+    <input class="form-control" @bind="shippingAddress" />
+</div>
+
+<h4>Enteres information</h4>
+
+<p>Name : @customerName</p>
+<p>Name : @customerEmail</p>
+<p>Name : @shippingAddress</p>
+
+@if(cartService.CartItems.Count == 0){
+<p>Your Cart is empty</p>
+}
+else
+{
+    @foreach (var item in cartService.CartItems)
+    {
+<div>
+    <p>
+
+        @item.Product.Name;
+
+        -Quantity: @item.Quantity;
+        -€@((item.Product.Price*item.Quantity).ToString("F2"))
+    </p>
+</div>
+    }
+}
+<h4>Total Cost:euro @cartService.GetPrice().ToString("F2")</h4>
+
+<button @onclick="SubmitOrder"> Submit</button>
+@code {
+    private string customerName = "";
+    private string customerEmail = "";
+    private string shippingAddress = "";
+
+
+    private async Task SubmitOrder()
+    {
+        CreateOrderDto createOrderDto = new CreateOrderDto();
+        createOrderDto.CustomerName = customerName;
+        createOrderDto.CustomerEmail = customerEmail;
+        createOrderDto.ShippingAddress = shippingAddress;
+
+        //CreateOrderItemDto createOrderItemDto = new CreateOrderItemDto();
+        foreach(var item in cartService.CartItems)
+        {
+            CreateOrderItemDto createOrderItemDto = new CreateOrderItemDto();
+            createOrderItemDto.ProductId = item.Product.Id;
+            createOrderItemDto.Quantity = item.Quantity;
+            createOrderDto.Items.Add(createOrderItemDto);
+        }
+
+        var client = HttpClientFactory.CreateClient("TechTrackApi");
+        var response = await client.PostAsJsonAsync("api/orders",createOrderDto);
+
+        if (response.IsSuccessStatusCode)
+        {
+            Console.WriteLine("Order placed successfully!");
+            Navigation.NavigateTo("/orderconfirmation");
+        }
+        else
+        {
+            Console.WriteLine($"order failed:{response.StatusCode}");
+            Navigation.NavigateTo("/orderfailure");
+        }
+    }
+}

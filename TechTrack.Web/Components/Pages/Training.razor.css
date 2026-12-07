@@ -1,0 +1,131 @@
+﻿.training-shop {
+    background-color: #101820;
+    color: white;
+    padding: 60px 40px;
+    min-height: 350px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+}
+
+.training-content h1 {
+    font-size: 48px;
+    font-weight: bold;
+}
+
+.training-content h2 {
+    font-size: 32px;
+    color: cornflowerblue;
+}
+
+.training-content p {
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.training-info {
+    padding: 40px;
+    margin-top: 20px;
+}
+
+.training-info h1 {
+        font-size: 32px;
+        color: #101820;
+        font-weight: bold;
+}
+
+.training-info p {
+        font-size: 17px;
+        line-height: 1.8;
+        color: #444444;
+}
+
+.training-rules {
+    background-color: #f0f4f8;
+    padding: 30px 40px;
+    margin-top: 20px;
+    border-radius: 10px;
+    border-left: 5px solid cornflowerblue;
+}
+
+.training-rules h2 {
+        font-size: 28px;
+        font-weight: bold;
+        color: #101820;
+}
+
+.training-rules li {
+        font-size: 16px;
+        margin-bottom: 12px;
+        line-height: 1.6;
+}
+
+.training-rules li::marker {
+            color: cornflowerblue;
+}
+
+@media (max-width: 600px) {
+
+    .training-shop,
+    .training-info,
+    .training-rules,
+    .training-booking {
+        padding: 20px;
+    }
+
+    .training-content h1 {
+        font-size: 32px;
+    }
+
+    .training-content h2 {
+        font-size: 24px;
+    }
+
+    .training-booking-content {
+        width: 100%;
+    }
+
+    .training-booking input,
+    .training-booking button {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+.training-booking {
+    background-color: #f8fafc;
+    padding: 40px;
+    margin-top: 30px;
+    border-radius: 10px;
+}
+
+.training-booking-content {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.training-booking h2 {
+    font-size: 30px;
+    font-weight: bold;
+    color: #101820;
+}
+
+.training-booking label {
+    font-weight: bold;
+    color: #333333;
+}
+
+.training-booking input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    font-size: 16px;
+}
+.training-booking input:focus {
+        outline: 2px solid cornflowerblue;
+        border-color: cornflowerblue;
+}
