@@ -8,6 +8,7 @@ using TechTrack.Api.Models;
 
 namespace TechTrack.Api.Controllers
 {
+    [NonController]
     [ApiController]
     [Route("api/[controller]")]
     public class OrdersController : ControllerBase

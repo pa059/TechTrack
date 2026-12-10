@@ -4,6 +4,7 @@ using TechTrack.Api.Data;
 using TechTrack.Api.Models;
 namespace TechTrack.Api.Controllers
 {
+    [NonController]
     [ApiController]
     [Route("api/[controller]")]
     public class CustomersController : Controller
@@ -58,7 +59,7 @@ namespace TechTrack.Api.Controllers
             //customers.Add(customer);
             return CreatedAtAction(nameof(GetCustomer), new { id =customer.Id}, customer);
         }
-
+    
         [HttpPut("{id:int}")]
         public async Task<ActionResult<Customer>> UpdateCustomer(int id, Customer updatedcustomer)
         {

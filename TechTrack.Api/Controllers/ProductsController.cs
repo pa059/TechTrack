@@ -31,6 +31,7 @@ namespace TechTrack.Api.Controllers
             return Ok(product);
         }
 
+        [NonAction]
         [HttpPost]
         public async Task<ActionResult<Product>> CreateProduct(Product product)
         {
@@ -41,6 +42,7 @@ namespace TechTrack.Api.Controllers
             return CreatedAtAction(nameof(GetProduct), new { id = product.Id }, product);
         }
 
+        [NonAction]
         [HttpPut("{id:int}")]
         public async Task<ActionResult<Product>> UpdateCustomer(int id, Product updatedproduct)
         {
@@ -60,6 +62,7 @@ namespace TechTrack.Api.Controllers
             return CreatedAtAction(nameof(GetProduct), new { id = updatedproduct.Id }, product);
         }
 
+        [NonAction]
         [HttpDelete("{id:int}")]
         public async Task<ActionResult<Product>> DeleteCustomer(int id)
         {
