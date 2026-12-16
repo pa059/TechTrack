@@ -1,131 +1,180 @@
-﻿.training-shop {
-    background-color: #101820;
+.training {
+    --navy: #0b1524;
+    --ice: #90d9ff;
+    color: var(--navy);
+}
+
+.wrap {
+    width: min(88%, 1200px);
+    margin-inline: auto;
+}
+
+.block {
+    padding-block: clamp(2.5rem, 5vw, 5rem);
+}
+
+.hero {
+    background: linear-gradient(90deg, #061322fa, #061322d9 40%, transparent 78%),
+                url('/images/shop-image.png') center 53% / cover var(--navy);
     color: white;
-    padding: 60px 40px;
-    min-height: 350px;
-    border-radius: 10px;
-    display: flex;
+    padding-block: clamp(3rem, 6vw, 6rem);
+}
+
+.label {
+    font-size: .85rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .14em;
+    color: var(--ice);
+}
+
+h1, h2, h3 {
+    font-weight: 900;
+    text-transform: uppercase;
+    font-style: italic;
+    letter-spacing: -.04em;
+    margin: 0 0 1rem;
+}
+
+h1 {
+    font-size: clamp(3rem, 6.6vw, 6.5rem);
+    line-height: .96;
+    margin-top: 1.25rem;
+}
+
+h1 span {
+    display: block;
+    color: var(--ice);
+}
+
+h2 {
+    font-size: clamp(1.7rem, 3vw, 2.6rem);
+}
+
+h3 {
+    font-size: clamp(1.2rem, 2vw, 1.65rem);
+}
+
+p, li {
+    line-height: 1.65;
+    font-size: 1.05rem;
+}
+
+p {
+    margin: 0;
+    max-width: 65ch;
+}
+
+.hero p {
+    max-width: min(45%, 38ch);
+    font-size: 1.2rem;
+}
+
+.action {
+    display: inline-block;
+    margin: 1.5rem 1rem 0 0;
+    background: var(--ice);
+    color: var(--navy);
+    font-weight: bold;
+    border-radius: .4rem;
+    padding: .85rem 1.4rem;
+    text-decoration: none;
+}
+
+.action:hover {
+    background: white;
+}
+
+.skills, .columns {
+    display: grid;
+    gap: clamp(1rem, 2vw, 2rem);
+}
+
+.skills {
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 2rem;
+    counter-reset: skill;
+}
+
+.skills section {
+    border-top: 4px solid var(--ice);
+    padding-top: 1rem;
+}
+
+.skills section::before {
+    counter-increment: skill;
+    content: counter(skill, decimal-leading-zero);
+    display: block;
+    color: #07599a;
+    font-size: 1.25rem;
+    font-weight: 800;
+    margin-bottom: .5rem;
+}
+
+.details {
+    background: #edf4fa;
+}
+
+.columns {
+    grid-template-columns: 1.2fr 1fr;
     align-items: center;
 }
 
-.training-content h1 {
-    font-size: 48px;
-    font-weight: bold;
+ul {
+    padding-left: 1.3rem;
+    margin: 0;
 }
 
-.training-content h2 {
-    font-size: 32px;
-    color: cornflowerblue;
+li {
+    padding: .25rem;
 }
 
-.training-content p {
-    font-size: 18px;
-    line-height: 1.6;
+li::marker {
+    color: #07599a;
 }
 
-.training-info {
-    padding: 40px;
-    margin-top: 20px;
+#termin {
+    color: white;
+    background: var(--navy);
+    border-radius: .8rem;
+    padding: clamp(1.25rem, 3vw, 3rem);
+    scroll-margin-top: 6rem;
 }
 
-.training-info h1 {
-        font-size: 32px;
-        color: #101820;
-        font-weight: bold;
+.contact {
+    display: inline-block;
+    color: white;
+    margin-top: 1rem;
+    text-underline-offset: .25rem;
 }
 
-.training-info p {
-        font-size: 17px;
-        line-height: 1.8;
-        color: #444444;
-}
+@media (max-width: 800px) {
+    .columns, .skills {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
 
-.training-rules {
-    background-color: #f0f4f8;
-    padding: 30px 40px;
-    margin-top: 20px;
-    border-radius: 10px;
-    border-left: 5px solid cornflowerblue;
-}
-
-.training-rules h2 {
-        font-size: 28px;
-        font-weight: bold;
-        color: #101820;
-}
-
-.training-rules li {
-        font-size: 16px;
-        margin-bottom: 12px;
-        line-height: 1.6;
-}
-
-.training-rules li::marker {
-            color: cornflowerblue;
+    .skills section::before {
+        float: left;
+        margin-right: .75rem;
+        line-height: 1.2;
+    }
 }
 
 @media (max-width: 600px) {
-
-    .training-shop,
-    .training-info,
-    .training-rules,
-    .training-booking {
-        padding: 20px;
+    .hero {
+        padding-top: 13rem;
+        background-image: linear-gradient(0deg, #061322 8%, #061322db 50%, transparent 90%),
+                          url('/images/shop-image.png');
+        background-position: 76% center;
     }
 
-    .training-content h1 {
-        font-size: 32px;
+    h1 {
+        font-size: 11vw;
     }
 
-    .training-content h2 {
-        font-size: 24px;
+    .hero p {
+        max-width: none;
+        font-size: 1.05rem;
     }
-
-    .training-booking-content {
-        width: 100%;
-    }
-
-    .training-booking input,
-    .training-booking button {
-        width: 100%;
-        box-sizing: border-box;
-    }
-}
-
-.training-booking {
-    background-color: #f8fafc;
-    padding: 40px;
-    margin-top: 30px;
-    border-radius: 10px;
-}
-
-.training-booking-content {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    max-width: 600px;
-    margin: 0 auto;
-}
-
-.training-booking h2 {
-    font-size: 30px;
-    font-weight: bold;
-    color: #101820;
-}
-
-.training-booking label {
-    font-weight: bold;
-    color: #333333;
-}
-
-.training-booking input {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #cccccc;
-    border-radius: 6px;
-    font-size: 16px;
-}
-.training-booking input:focus {
-        outline: 2px solid cornflowerblue;
-        border-color: cornflowerblue;
 }
