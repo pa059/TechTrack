@@ -1,0 +1,23 @@
+﻿.kontakt {
+    padding: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.kontaktinfo {
+    background-color: #101820;
+    color: white;
+    border-radius: 8px;
+    padding: 30px;
+}
+
+    .kontaktinfo a {
+        color: #93c5fd;
+        text-decoration: none;
+    }
+
+        .kontaktinfo a:hover {
+            text-decoration: underline;
+        }
+body {
+}
