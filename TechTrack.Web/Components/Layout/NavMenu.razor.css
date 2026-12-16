@@ -57,11 +57,16 @@
     }
 
     .nav-links {
+        position: absolute;
+        inset: 100% 0 auto;
+        background: #0b1524;
+        max-height: calc(100dvh - 68px);
+        overflow-y: auto;
+        padding: 1rem;
         display: none;
         flex-direction: column;
         align-items: flex-start;
         width: 100%;
-        padding-top: 1rem;
     }
 
     .navbar-toggler:checked ~ .nav-links {

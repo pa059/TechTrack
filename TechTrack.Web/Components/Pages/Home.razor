@@ -1,23 +1,73 @@
-﻿@page "/"
+@page "/"
 
-<PageTitle>Kocky Hockey</PageTitle>
+<PageTitle>Kocky Hockey | Eishockey in Mühldorf am Inn</PageTitle>
 
-<section class="hero">
-    <div class="hero-content">
-        <h1>Kocky Hockey.</h1>
-        <h2>Lebe dein Spiel.</h2>
-        <p>Dein Eishockey-Spezialist in Mühldorf am Inn.</p>
-        <div class ="hero-buttons">
-            <a href="/products" class="shop-button">
-                Zum Shop
-            </a>
-            <a href="/Training" class="service-button">
-                Zum Service
-            </a>
-            <a href="/Training" class="training-button">
-                Zum Training
-            </a>
+<div class="home" lang="de">
+    <section class="hero">
+        <div class="wrap">
+            <div class="label">Kocky Hockey</div>
+            <h1>Lebe dein <span>Spiel.</span></h1>
+            <p>Dein Eishockey-Spezialist in Mühldorf am Inn.</p>
+            <div class="actions">
+                <a class="action primary" href="/products">Sortiment</a>
+                <a class="action" href="#service">Service</a>
+                <a class="action" href="/training">Training</a>
+            </div>
         </div>
-        
-    </div>
-</section>
+    </section>
+
+    <section class="wrap block">
+        <div class="intro">
+            <h2>Bei uns im Shop</h2>
+            <p>Du suchst die passende Ausrüstung für dein Spiel? Komm bei Kocky Hockey in Mühldorf am Inn vorbei. Wir beraten dich persönlich und nehmen uns Zeit für deine Fragen.</p>
+        </div>
+        <div class="offers">
+            <article>
+                <img src="/images/bauer-supreme-m5.jpg" alt="Eishockey-Schlittschuhe" />
+                <h3>Sortiment</h3>
+                <p>Entdecke Schlittschuhe, Schläger und Handschuhe für dein nächstes Spiel.</p>
+                <a href="/products">Sortiment ansehen</a>
+            </article>
+            <article id="service">
+                <img src="/images/ccm-jetspeed-ft6-gloves.jpg" alt="Eishockey-Handschuhe" />
+                <h3>Service</h3>
+                <p>Wie sitzt ein Handschuh richtig? Besprich deine Fragen zur Passform direkt mit uns im Shop.</p>
+                <a href="/kontakt">Beratung anfragen</a>
+            </article>
+            <article>
+                <img src="/images/hockey-puck.jpg" alt="Eishockey-Puck" />
+                <h3>Training</h3>
+                <p>Trainiere Schusstechnik, Stocktechnik und Puckkontrolle in unserem Trainingsbereich.</p>
+                <a href="/training">Zum Training</a>
+            </article>
+        </div>
+    </section>
+
+    <section class="gallery block">
+        <div class="wrap">
+            <h2>Einblicke</h2>
+            <div class="photos">
+                @foreach (var area in new[] { "Shop", "Ausrüstung", "Servicebereich", "Training" })
+                {
+                    <figure>
+                        @* Replace the placeholder with a local shop photograph and descriptive alt text. *@
+                        <span>Fotoplatzhalter</span>
+                        <figcaption>@area</figcaption>
+                    </figure>
+                }
+            </div>
+        </div>
+    </section>
+
+    <section class="wrap block intro visit">
+        <div>
+            <div class="label">84453 Mühldorf am Inn</div>
+            <h2>Komm vorbei!</h2>
+            <p>Besuche uns im Shop oder ruf Dejan an.</p>
+        </div>
+        <div class="actions">
+            <a class="action" href="tel:+49888474650">+49 888 474650</a>
+            <a class="action" href="/kontakt">Kontakt</a>
+        </div>
+    </section>
+</div>
