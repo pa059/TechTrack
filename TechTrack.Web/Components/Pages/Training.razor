@@ -1,63 +1,54 @@
-﻿@page "/Training"
-<h3>Training</h3>
+@page "/Training"
 
-<section class="training-shop">
-    <div class="training-content">
-        <h1>Hockey Training.</h1>
-        <h2>Verbessere dein Spiel.</h2>
-        <p>Trainiere deine Schusstechnik, Stocktechnik und Puckkontrolle in unserem Hockey-Trainingsbereich.</p>
+<PageTitle>Hockeytraining in Mühldorf am Inn | Kocky Hockey</PageTitle>
 
-        <p>Die Bezahlung erfolgt direkt vor Ort im Shop.</p>
+<div class="training" lang="de">
+    <section class="hero">
+        <div class="wrap">
+            <div class="label">Kocky Hockey · Training</div>
+            <h1>Verbessere <span>dein Spiel.</span></h1>
+            <p>Trainiere abseits der Eisfläche in unserem Shop in Mühldorf am Inn.</p>
+            <a class="action" href="/training#termin">Termin anfragen</a>
+        </div>
+    </section>
+
+    <section class="wrap block">
+        <h2>Dein Training im Shop</h2>
+        <p>Ob du gerade anfängst, im Nachwuchs spielst oder schon lange auf dem Eis stehst – hier kannst du in deinem Tempo trainieren.</p>
+        <div class="skills">
+            <section>
+                <h3>Schusstechnik</h3>
+                <p>Wähle einen Punkt im Tor und übe, ihn aus verschiedenen Positionen zu treffen.</p>
+            </section>
+            <section>
+                <h3>Stocktechnik</h3>
+                <p>Wechsle zwischen Vorhand und Rückhand und führe den Schläger nah am Körper.</p>
+            </section>
+            <section>
+                <h3>Puckkontrolle</h3>
+                <p>Führe den Puck mit wechselndem Tempo und versuche dabei, den Blick zu heben.</p>
+            </section>
+        </div>
+    </section>
+
+    <div class="details">
+        <div class="wrap block columns">
+            <section>
+                <h2>Regeln für dein Training</h2>
+                <ul>
+                    <li>Sei 10 Minuten vor Trainingsbeginn da.</li>
+                    <li>Bringe geeignete Schutzausrüstung mit.</li>
+                    <li>Schieße ausschließlich in Richtung des Tores.</li>
+                    <li>Halte den Trainingsbereich sauber.</li>
+                    <li>Melde Beschädigungen umgehend.</li>
+                </ul>
+            </section>
+            <section id="termin" tabindex="-1">
+                <h2>Termin anfragen</h2>
+                <p>Ruf Dejan an, um deinen Wunschtermin abzusprechen. Du bezahlst direkt vor Ort im Shop.</p>
+                <a class="action" href="tel:+49888474650">+49 888 474650</a>
+                <a class="contact" href="/kontakt">Zum Kontakt</a>
+            </section>
+        </div>
     </div>
-</section>
-
-<section class="training-info">
-    <div class="training-info-content">
-        <h1>Unser Hockey-Trainingsbereich.</h1>
-        <p>
-            Verbessere deine Technik abseits der Eisfläche! Unser Trainingsbereich bietet dir die Möglichkeit, gezielt an deiner Schusstechnik, Stocktechnik und Puckkontrolle zu arbeiten.
-
-            Ob Anfänger, Nachwuchsspieler oder erfahrener Eishockeyspieler – hier kannst du individuell trainieren und deine Fähigkeiten weiterentwickeln..
-        </p>
-    </div>
-</section>
-
-<section class="training-rules">
-    <div class="training-rules-content">
-        <h2>Nutzungsregeln & wichtige Hinweise.</h2>
-        <p>Bitte beachte folgende Regeln:</p>
-
-        <ul>
-            <li>Bitte erscheine 10 Minuten vor Trainingsbeginn.</li>
-            <li>Bringe geeignete Schutzausrüstung mit.</li>
-            <li>Schieße ausschließlich in Richtung des Tores.</li>
-            <li>Halte den Trainingsbereich sauber.</li>
-            <li>Melde Beschädigungen umgehend.</li>
-        </ul>
-    </div>
-</section>
-<section class="training-booking">
-    <div class="training-booking-content">
-        <h2>Termin buchen.</h2>
-        <label for="bookingDate">Trainingsdatum</label>
-        <input type="date" id="bookingDate" />
-
-        <label for="customerName">Vor- und Nachname</label>
-        <input type="text" id="customerName" />
-
-        <label for="email">E-Mail-Adresse</label>
-        <input type="email" id="email" />
-
-        <label for="phone">Telefonnummer</label>
-        <input type="tel" id="phone" />
-
-        <button type="button">
-            Buchungsanfrage senden
-        </button>
-    </div>
-</section>
-
-
-@code {
-
-}
+</div>
