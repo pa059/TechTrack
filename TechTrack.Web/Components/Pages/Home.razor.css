@@ -1,121 +1,256 @@
-﻿.hero {
-    background-color: #101820;
-    background-image: 
-        linear-gradient( rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6) ), 
-        url('/images/shop-image.png');
-    background-size: contain;
-    background-position: center;
-    background-repeat: no-repeat;
-    color: cornflowerblue;
-    padding: 40px;
-    min-height: 900px;
+.home {
+    --navy: #0b1524;
+    --ice: #90d9ff;
+    color: var(--navy);
 }
 
-.hero h1 {
-    font-size: 48px;
-    font-weight:bold;
+.wrap {
+    width: min(88%, 1200px);
+    margin-inline: auto;
 }
 
-.hero h2 {
-        font-size: 32px;
+.block {
+    padding-block: clamp(3rem, 6vw, 6rem);
 }
 
-.hero h2 {
-        color: white;
-        font-size: 18px;
+.hero {
+    display: grid;
+    align-items: center;
+    min-height: clamp(32rem, 46vw, 48rem);
+    padding-block: 4rem;
+    color: white;
+    background: linear-gradient(90deg, #061322f5, #07182dae 38%, transparent 73%),
+                url('/images/shop-image.png') center 46% / cover var(--navy);
 }
 
-.hero-buttons {
+.label {
     display: flex;
-    gap: 15px;
+    align-items: center;
+    gap: .85rem;
+    font-weight: 800;
+    letter-spacing: .16em;
+    font-size: .85rem;
+    text-transform: uppercase;
+}
+
+.label::before {
+    content: "";
+    width: 2rem;
+    height: 1rem;
+    transform: skew(-25deg);
+    background: repeating-linear-gradient(90deg, currentColor 0 8px, transparent 8px 12px);
+}
+
+.hero .label, h1 span {
+    color: var(--ice);
+}
+
+h1, h2, h3 {
+    font-style: italic;
+    text-transform: uppercase;
+    font-weight: 900;
+    letter-spacing: -.045em;
+    margin: 0;
+}
+
+h1 {
+    font-size: clamp(4rem, 7.8vw, 7.5rem);
+    line-height: .91;
+    margin-block: 1.4rem;
+}
+
+h1 span {
+    display: block;
+}
+
+h2 {
+    font-size: clamp(2rem, 3.6vw, 3.5rem);
+}
+
+p {
+    margin: 0;
+    line-height: 1.6;
+    font-size: 1.1rem;
+}
+
+.hero p {
+    font-size: clamp(1.05rem, 1.6vw, 1.4rem);
+    max-width: 29em;
+    text-wrap: balance;
+}
+
+.actions {
+    display: flex;
     flex-wrap: wrap;
+    gap: .75rem;
 }
 
-.shop-button {
-    display: inline-block;
-    background-color: cornflowerblue;
-    color: white;
-    padding: 12px 30px;
-    border-radius: 6px;
+.hero .actions {
+    margin-top: 2rem;
+}
+
+.action {
+    padding: .8rem 1.5rem;
+    border-radius: .4rem;
     text-decoration: none;
+    font-weight: 700;
+    color: white;
+    border: 1px solid #ffffff99;
+    background: #0b152499;
+    text-align: center;
+}
+
+.primary, .action:hover {
+    color: var(--navy);
+    background: var(--ice);
+    border-color: var(--ice);
+}
+
+.primary:hover {
+    background: white;
+}
+
+.intro {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+}
+
+.intro > p {
+    max-width: 52%;
+}
+
+.offers, .photos {
+    display: grid;
+    gap: clamp(1rem, 2vw, 2rem);
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 2rem;
+}
+
+.offers article {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1rem, 2vw, 2rem);
+    border-radius: .8rem;
+    border: 1px solid #d5e0eb;
+    scroll-margin-top: 6rem;
+}
+
+.offers article img {
+    width: 100%;
+    height: clamp(9rem, 14vw, 13rem);
+    object-fit: contain;
+    margin-bottom: 1.5rem;
+}
+
+.offers article p {
+    color: #425269;
+    margin: .6rem 0 1.4rem;
+    font-size: 1rem;
+}
+
+.offers article a {
+    margin-top: auto;
+    font-weight: bold;
+    color: #07599a;
+    text-decoration: none;
+}
+
+.offers article a::after {
+    content: " →";
+}
+
+.offers article a:hover {
+    text-decoration: underline;
+}
+
+.gallery {
+    background: #edf4fa;
+}
+
+.photos {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+figure {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    aspect-ratio: 4/3;
+    background: repeating-linear-gradient(-55deg, #ffffff24 0 2px, transparent 2px 12px), #d4e4f1;
+    border-radius: .6rem;
+    margin: 0;
+}
+
+figure span {
+    font-size: .85rem;
+    color: #425269;
+}
+
+figcaption {
     font-weight: bold;
 }
 
-    .shop-button:hover {
-        background-color: deepskyblue;
-        color: white;
-    }
-
-.service-button {
-    display: inline-block;
-    background-color: cornflowerblue;
-    color: white;
-    padding: 12px 30px;
-    border-radius: 6px;
-    text-decoration: none;
-    font-weight: bold;
+.visit h2 {
+    margin-block: .75rem;
 }
 
-.service-button:hover {
-    background-color: deepskyblue;
+.visit .action {
+    border-color: var(--navy);
+    background: var(--navy);
+}
+
+.visit .action:hover {
+    background: #234365;
     color: white;
 }
 
-.training-button {
-    display: inline-block;
-    background-color: cornflowerblue;
-    color: white;
-    padding: 12px 30px;
-    border-radius: 6px;
-    text-decoration: none;
-    font-weight: bold;
-}
-
-    .training-button:hover {
-        background-color: deepskyblue;
-        color: white;
+@media (max-width: 850px) {
+    .intro {
+        flex-direction: column;
+        align-items: start;
     }
 
-@media (max-width: 600px) {
-
-    .hero {
-        min-height: 85svh;
-        width: 100%;
-        background-size: cover;
-        background-position: 70% center;
-        background-repeat: no-repeat;
-        padding: 20px;
-        box-sizing: border-box;
-        display: flex;
-        align-items: center;
+    .intro > p {
+        max-width: none;
     }
 
-    .hero-content {
-        width: 100%;
-    }
-
-    .hero h1 {
-        font-size: 32px;
-    }
-
-    .hero h2 {
-        font-size: 24px;
+    .photos {
+        grid-template-columns: repeat(2, 1fr);
     }
 
     .hero p {
-        font-size: 16px;
-        color: white;
+        max-width: 18em;
+    }
+}
+
+@media (max-width: 719px) {
+    .offers {
+        grid-template-columns: 1fr;
     }
 
-    .hero-buttons {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
+    .hero {
+        min-height: 38rem;
+        align-items: end;
+        padding-bottom: 2.5rem;
+        background-image: linear-gradient(0deg, #061322 0%, #061322cf 36%, transparent 82%),
+                          url('/images/shop-image.png');
+        background-position: 76% center;
     }
 
-    .shop-button {
+    h1 {
+        font-size: 14vw;
+    }
+
+    .action {
+        padding: .8rem .55rem;
+        flex: auto;
+        font-size: .95rem;
+    }
+
+    .actions {
         width: 100%;
-        text-align: center;
-        padding: 14px;
+        gap: .45rem;
     }
 }

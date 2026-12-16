@@ -10,10 +10,10 @@
     </a>
 
     <input type="checkbox"
-           title="Navigation menu"
+           title="Menü" @bind="menuOpen"
            class="navbar-toggler" />
 
-    <nav class="nav-links">
+    <nav class="nav-links" @onclick="() => menuOpen = false">
 
         <NavLink href="" Match="NavLinkMatch.All">
             Startseite
@@ -23,7 +23,7 @@
             Sortiment
         </NavLink>
 
-        <NavLink href="service">
+        <NavLink href="/#service">
             Service
         </NavLink>
 
@@ -43,6 +43,7 @@
 
 </div>
 @code{
+    private bool menuOpen;
     protected override void OnInitialized()
     {
         cartService.OnChange += StateHasChanged;
