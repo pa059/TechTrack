@@ -17,6 +17,8 @@ builder.Services.AddHttpClient("TechTrackApi", client =>
     );
 });
 builder.Services.AddScoped<CartService>();
+builder.Services.AddSingleton(builder.Configuration.GetSection("Contact").Get<TechTrack.Web.Models.BusinessContact>()
+    ?? new TechTrack.Web.Models.BusinessContact());
 builder.Services.AddSingleton<GreetingServices>();
 
 builder.Services.AddControllers()

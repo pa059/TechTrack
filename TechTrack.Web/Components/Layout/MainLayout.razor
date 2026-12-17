@@ -35,16 +35,24 @@
 
     private async Task LoadCartAsync()
     {
-        string? cartJson = await JS.InvokeAsync<String?>("localStorage.getItem", "techTrackCart");
-
-        if (!string.IsNullOrEmpty(cartJson))
+        try
         {
-            var savedItems = JsonSerializer.Deserialize<List<CartItem>>(cartJson);
-            if (savedItems != null)
-            {
+            var json = await JS.InvokeAsync<string?>("localStorage.getItem", "techTrackCart");
+            if (string.IsNullOrWhiteSpace(json)) return;
 
-                cartService.RestoreCart(savedItems);
-            }
+            var items = JsonSerializer.Deserialize<List<CartItem>>(json);
+            if (items is null || items.Any(item => item is not
+                { Quantity: > 0, Product: { Id: > 0, Price: >= 0 } }
+                || string.IsNullOrWhiteSpace(item.Product.Name))) return;
+
+            // Check totals before restoring untrusted browser data.
+            _ = items.Sum(item => item.Quantity);
+            _ = items.Sum(item => item.Product.Price * item.Quantity);
+            cartService.RestoreCart(items);
+        }
+        catch (Exception ex) when (ex is JsonException or OverflowException or JSException)
+        {
+            // Keep the in-memory cart. The next valid change replaces invalid storage.
         }
     }
 

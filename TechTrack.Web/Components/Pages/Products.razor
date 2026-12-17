@@ -1,56 +1,74 @@
-﻿@page "/products"
+@page "/products"
 @using TechTrack.Web.Models
 @using TechTrack.Web.Services
-@using System.Net.Http.Json
 @inject IHttpClientFactory HttpClientFactory
-@inject CartService cartService
+@inject CartService Cart
+@inject PersistentComponentState State
+@implements IDisposable
+
+<PageTitle>Sortiment | Kocky Hockey</PageTitle>
 <h1>Hockey Shop</h1>
 
-@if(products == null)
+@if (failed)
 {
-    <p>Loading products...</p>
+    <p role="alert">Das Sortiment ist momentan nicht verfügbar. Bitte versuche es später erneut.</p>
+}
+else if (products is null)
+{
+    <p>Produkte werden geladen …</p>
+}
+else if (products.Count == 0)
+{
+    <p>Derzeit sind keine Produkte verfügbar.</p>
 }
 else
 {
     @foreach (var product in products)
     {
-        <ProductCard Product ="product" OnAddToCart="AddToCart"/>
+        <ProductCard Product="product" OnAddToCart="Cart.AddToCart" />
     }
 }
 
-<h2>Cart Items</h2>
-@foreach(var item in cartService.CartItems)
-{
-    <p>
-        @item.Product.Id;
-        @item.Product.Name;
-        Quantity: @item.Quantity;
-    </p>
-    
-}
-<p>Cart quantity: @quantity</p>
-<p>Last added: @lastAddedProduct</p>
+<a href="/cart">Warenkorb (@Cart.GetCartQuantity())</a>
 
 @code {
-    //private string productName = "bauer Hockey Stick";
-    //private decimal price = 179.9m;
-    private int quantity = 0;
-    private string lastAddedProduct = "";
     private List<ProductDto>? products;
-    private List<CartItem> cartItems=new();
+    private bool failed;
+    private PersistingComponentStateSubscription? subscription;
 
     protected override async Task OnInitializedAsync()
     {
-        var client = HttpClientFactory.CreateClient("TechTrackApi");
-        products = await client.GetFromJsonAsync<List<ProductDto>>("api/products");
+        Cart.OnChange += StateHasChanged;
+        // Transfer this render's result to the interactive circuit, including failures.
+        if (State.TryTakeFromJson<List<ProductDto>>("catalog", out products))
+        {
+            failed = products is null;
+            return;
+        }
+
+        try
+        {
+            using var client = HttpClientFactory.CreateClient("TechTrackApi");
+            products = await client.GetFromJsonAsync<List<ProductDto>>("api/products");
+            failed = products is null;
+        }
+        catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or System.Text.Json.JsonException)
+        {
+            failed = true;
+        }
+
+        subscription = State.RegisterOnPersisting(PersistCatalog);
     }
 
-    private void AddToCart(ProductDto product)
+    private Task PersistCatalog()
     {
-        cartService.AddToCart(product);
+        State.PersistAsJson("catalog", products);
+        return Task.CompletedTask;
+    }
 
-        //quantity++;
-        lastAddedProduct = product.Name;
-        Console.WriteLine($"added:{product.Name}");
+    public void Dispose()
+    {
+        subscription?.Dispose();
+        Cart.OnChange -= StateHasChanged;
     }
 }
