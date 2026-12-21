@@ -1,13 +1,14 @@
 @page "/"
+@inject TechTrack.Web.Models.BusinessContact Shop
 
-<PageTitle>Kocky Hockey | Eishockey in Mühldorf am Inn</PageTitle>
+<PageTitle>Kocky Hockey | Eishockey in @Shop.City</PageTitle>
 
 <div class="home" lang="de">
     <section class="hero">
         <div class="wrap">
             <div class="label">Kocky Hockey</div>
             <h1>Lebe dein <span>Spiel.</span></h1>
-            <p>Dein Eishockey-Spezialist in Mühldorf am Inn.</p>
+            <p>Dein Eishockey-Spezialist in @Shop.City.</p>
             <div class="actions">
                 <a class="action primary" href="/products">Sortiment</a>
                 <a class="action" href="#service">Service</a>
@@ -19,7 +20,7 @@
     <section class="wrap block">
         <div class="intro">
             <h2>Bei uns im Shop</h2>
-            <p>Du suchst die passende Ausrüstung für dein Spiel? Komm bei Kocky Hockey in Mühldorf am Inn vorbei. Wir beraten dich persönlich und nehmen uns Zeit für deine Fragen.</p>
+            <p>Du suchst die passende Ausrüstung für dein Spiel? Komm bei Kocky Hockey in @Shop.City vorbei. Wir beraten dich persönlich und nehmen uns Zeit für deine Fragen.</p>
         </div>
         <div class="offers">
             <article>
@@ -61,12 +62,15 @@
 
     <section class="wrap block intro visit">
         <div>
-            <div class="label">84453 Mühldorf am Inn</div>
+            <div class="label">@Shop.Town</div>
             <h2>Komm vorbei!</h2>
-            <p>Besuche uns im Shop oder ruf Dejan an.</p>
+            <p>Besuche uns im Shop. Wir beraten dich gerne.</p>
         </div>
         <div class="actions">
-            <a class="action" href="tel:+49888474650">+49 888 474650</a>
+            @if (Shop.PhoneLink is not null)
+            {
+                <a class="action" href="@Shop.PhoneLink">@Shop.Phone</a>
+            }
             <a class="action" href="/kontakt">Kontakt</a>
         </div>
     </section>

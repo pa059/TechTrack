@@ -1,13 +1,14 @@
 @page "/Training"
+@inject TechTrack.Web.Models.BusinessContact Shop
 
-<PageTitle>Hockeytraining in Mühldorf am Inn | Kocky Hockey</PageTitle>
+<PageTitle>Hockeytraining in @Shop.City | Kocky Hockey</PageTitle>
 
 <div class="training" lang="de">
     <section class="hero">
         <div class="wrap">
             <div class="label">Kocky Hockey · Training</div>
             <h1>Verbessere <span>dein Spiel.</span></h1>
-            <p>Trainiere abseits der Eisfläche in unserem Shop in Mühldorf am Inn.</p>
+            <p>Trainiere abseits der Eisfläche in unserem Shop in @Shop.City.</p>
             <a class="action" href="/training#termin">Termin anfragen</a>
         </div>
     </section>
@@ -45,8 +46,11 @@
             </section>
             <section id="termin" tabindex="-1">
                 <h2>Termin anfragen</h2>
-                <p>Ruf Dejan an, um deinen Wunschtermin abzusprechen. Du bezahlst direkt vor Ort im Shop.</p>
-                <a class="action" href="tel:+49888474650">+49 888 474650</a>
+                <p>Sprich deinen Wunschtermin mit uns ab. Du bezahlst direkt vor Ort im Shop.</p>
+                @if (Shop.PhoneLink is not null)
+                {
+                    <a class="action" href="@Shop.PhoneLink">@Shop.Phone</a>
+                }
                 <a class="contact" href="/kontakt">Zum Kontakt</a>
             </section>
         </div>
