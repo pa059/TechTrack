@@ -1,6 +1,13 @@
 # Kocky Hockey catalog release
 
-This is a catalog with a locally saved cart. Ordering is disabled. The two legal routes are incomplete drafts. Do not launch publicly until the business and legal content has been verified and the runtime support issue has been resolved.
+This is a catalog with a locally saved cart. Ordering is disabled. The two legal routes are incomplete drafts. Do not launch publicly until the business and legal content has been verified and the host has confirmed .NET 10 support.
+
+## .NET 10 LTS prerequisites
+
+- Install a serviced .NET 10 SDK on developer and CI machines. Run `dotnet --version` from the solution directory to check the selected SDK. The repository has no global.json. The upgrade was tested with SDK 10.0.405. If using EF tooling separately, select the matching 10.0.x tools.
+- The default publish is framework-dependent. Confirm MonsterASP.NET supports ASP.NET Core 10 for this plan before replacing the current application. IIS needs the .NET 10 Hosting Bundle with ASP.NET Core Module V2. The provider manages that installation on shared hosting.
+- Check `dotnet --list-runtimes` on the host or request confirmation of both Microsoft.NETCore.App and Microsoft.AspNetCore.App 10.0.x with current security patches for the worker architecture. The build was tested on 10.0.16. A .NET 9 runtime alone cannot run these binaries.
+- Keep the existing SQL Server schema and migration history. This upgrade requires no migration command. Verify read-only catalog access in the target environment before launch.
 
 ## Combined host
 
@@ -20,7 +27,7 @@ Configure the following process environment variables for the Web application in
 - Set ASPNETCORE_ENVIRONMENT to Production. Remove conflicting DOTNET_ENVIRONMENT overrides.
 - Set ConnectionStrings__DefaultConnection to the full provider-issued SQL Server connection string. The Web host reads ConnectionStrings:DefaultConnection through GetConnectionString. Use a least-privilege account with product read access and certificate-validated encryption. Keep the value out of Git, build output, screenshots and logs. Verify database and schema availability separately. No migration is part of these steps.
 - ApiSettings__BaseUrl defaults in production to https://kocky-hockey.runasp.net/ . Override with the actual host's HTTPS root including the trailing slash for other environments. Verify server-side access to the host's own /api/products endpoint. Test catalog loading with the real database in an approved environment.
-- Check IIS runtime availability, HTTPS, WebSockets, key persistence, pool recycling and concurrent Blazor sessions within 256 MB. This branch retains .NET 9, which reached end of support on 10 November 2026. Plan a supported runtime upgrade separately.
+- Check IIS runtime availability, HTTPS, WebSockets, key persistence, pool recycling and concurrent Blazor sessions within 256 MB.
 
 ## Public business details
 
